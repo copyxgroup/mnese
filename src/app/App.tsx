@@ -58,7 +58,7 @@ export default function App() {
       setRecordState('processing'); setError('');
       try {
         const audio = await recorder.current?.stop();
-        if (!audio) throw new Error('Não foi possível finalizar o áudio. Tente gravar novamente.');
+        if (!audio) throw new Error('O navegador encerrou a gravação sem disponibilizar áudio. Mantenha o Mnese aberto durante toda a consulta, autorize o microfone e tente novamente.');
         const result = await processRecordedConsultation(audio, seconds);
         const rows = await supabaseConsultations.list(); setItems(rows);
         const savedItem = rows.find(item => item.id === result.id);

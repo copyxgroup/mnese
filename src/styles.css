@@ -48,6 +48,74 @@ body{background:#fbfbfd;color:#29364b}
 .brand-mark svg path:nth-child(3){stroke:#a36cde}
 @media(max-width:760px){.sidebar{height:calc(58px + env(safe-area-inset-bottom));padding-bottom:calc(5px + env(safe-area-inset-bottom))}.main{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
 
+/* Mobile consultation flow: safe-area spacing, readable cards, and thumb-sized controls. */
+@media(max-width:760px){
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:hidden}
+  .login-page{min-height:100svh;min-height:100dvh;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));gap:14px}
+  .login-card{width:min(100%,480px);padding:clamp(24px,6vw,32px) clamp(19px,6vw,27px);border-radius:24px}
+  .login-card h1{font-size:32px}
+  .login-card>.muted{font-size:15px}
+  .login-card form label{font-size:14px}
+  .login-card input{min-height:50px;font-size:16px}
+  .login-page>footer{position:static;width:100%;text-align:center;font-size:11px;line-height:1.45;padding:0 4px}
+  .shell{min-height:100svh;min-height:100dvh}
+  .sidebar{height:calc(70px + env(safe-area-inset-bottom));padding:5px 8px calc(5px + env(safe-area-inset-bottom));gap:3px}
+  .sidebar nav .nav-item{flex:1;min-width:0;min-height:52px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;line-height:1.2}
+  .nav-item span{font-size:18px;line-height:1;margin:0}
+  .main{padding:0 12px calc(88px + env(safe-area-inset-bottom))}
+  .topbar{height:72px;margin-bottom:13px}
+  .topbar h2{font-size:18px}
+  .workspace{gap:12px}
+  .list-panel,.detail-panel,.record-card,.record-info{border-radius:18px}
+  .panel-heading{gap:10px;padding:16px 13px 12px}
+  .panel-heading h3{font-size:15px}
+  .compact{min-height:42px;padding:9px 12px;font-size:11px}
+  .consult-list{max-height:34vh;max-height:34dvh}
+  .consult-row{min-height:68px;padding:12px 10px}
+  .row-content>b{font-size:12px}
+  .row-content small{font-size:10px;line-height:1.4}
+  .status{font-size:10px}
+  .list-foot{font-size:10px}
+  .detail-panel{padding:16px 13px}
+  .detail-heading{gap:10px}
+  .detail-heading h2{font-size:17px}
+  .detail-heading p{font-size:11px;line-height:1.45}
+  .notice,.error-banner{font-size:12px;line-height:1.5;padding:11px 12px}
+  .full-note textarea{min-height:360px;font-size:15px;line-height:1.65;padding:14px}
+  .detail-actions{align-items:stretch;flex-direction:column;gap:9px}
+  .detail-actions>button,.detail-actions>div{width:100%}
+  .detail-actions>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .detail-actions button{min-height:46px;font-size:11px;padding:10px 8px}
+  .record-layout{gap:12px}
+  .record-card{padding:24px 16px 18px}
+  .record-card h2{font-size:21px}
+  .record-card>.muted{font-size:13px}
+  .record-circle{height:124px;width:124px;margin:25px auto 12px}
+  .timer{font-size:42px;font-variant-numeric:tabular-nums}
+  .record-start{width:min(100%,300px);min-height:52px;font-size:14px}
+  .record-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 20px}
+  .record-actions button{min-height:48px;font-size:12px;padding:10px 9px}
+  .record-actions button:last-child{grid-column:1/-1}
+  .consent{margin-top:18px;padding:13px;gap:10px}
+  .consent p{font-size:11px;line-height:1.55}
+  .consent b{font-size:12px}
+  .record-info{padding:18px}
+  .record-info h3{font-size:15px}
+  .record-info p{font-size:12px}
+  .record-info .tiny{font-size:11px}
+  .processing{font-size:12px;line-height:1.5}
+  .toast{left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));text-align:center;font-size:12px}
+}
+@media(max-width:390px){
+  .main{padding-left:9px;padding-right:9px}
+  .record-card{padding-left:12px;padding-right:12px}
+  .record-actions{gap:7px}
+  .detail-actions>div{grid-template-columns:1fr}
+  .panel-heading{align-items:flex-start}
+  .compact{max-width:145px;white-space:normal;line-height:1.25}
+}
+
 /* Pastel pink-to-blue aurora inspired by the Mnese visual reference. */
 .login-page{
   background:
