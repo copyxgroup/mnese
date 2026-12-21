@@ -1,7 +1,0 @@
-project_id = "anamnese-assistida"
-
-[functions.process-consultation]
-verify_jwt = true
-
-[functions.cleanup-expired-audio]
-verify_jwt = false
