@@ -23,7 +23,7 @@ Abra o endereço local informado pelo Vite. Para gerar a versão de produção l
 
 ## Publicar em um serviço Docker
 
-O `Dockerfile` da raiz compila o React com Node.js 22 e serve o resultado pelo Nginx. Para Railway, conecte um serviço a este repositório, deixe o diretório raiz como `/` e use `Dockerfile` como caminho do arquivo. Configure os argumentos de build `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` para habilitar o login Supabase no build. Não passe chaves privadas de fornecedores nem `service_role` ao frontend.
+O `Dockerfile` da raiz compila o React com Node.js 22 e serve o resultado pelo Nginx. No EasyPanel, conecte um serviço a este repositório, deixe o caminho de compilação como `/` e use `Dockerfile` como caminho do arquivo. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` nas variáveis de ambiente do serviço; o Nginx gera a configuração pública no início do container. Não passe chaves privadas de fornecedores nem `service_role` ao frontend.
 
 Para testar localmente:
 
@@ -32,7 +32,7 @@ docker build -t mnese .
 docker run --rm -p 8080:8080 mnese
 ```
 
-Abra `http://localhost:8080`. O Nginx usa a variável `PORT` (8080 por padrão) e inclui fallback de rota para a aplicação React.
+Abra `http://localhost:8080`. O Nginx usa a variável `PORT` (8080 por padrão) e inclui fallback de rota para a aplicação React. As duas variáveis `VITE_SUPABASE_*` podem ser configuradas também no ambiente de execução do container.
 
 ## O que está incluído
 

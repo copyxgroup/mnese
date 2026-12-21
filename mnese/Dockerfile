@@ -7,12 +7,6 @@ RUN npm ci
 
 COPY . .
 
-# These are public client configuration values, not provider secrets.
-ARG VITE_SUPABASE_URL=
-ARG VITE_SUPABASE_PUBLISHABLE_KEY=
-ENV VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
-ENV VITE_SUPABASE_PUBLISHABLE_KEY=${VITE_SUPABASE_PUBLISHABLE_KEY}
-
 RUN npm run build
 
 FROM nginx:alpine
@@ -20,7 +14,10 @@ FROM nginx:alpine
 ENV PORT=8080
 
 COPY deploy/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY deploy/runtime-config.js.template /etc/mnese/runtime-config.js.template
+COPY deploy/40-runtime-config.sh /docker-entrypoint.d/40-runtime-config.sh
 COPY --from=build /app/dist /usr/share/nginx/html
+RUN chmod +x /docker-entrypoint.d/40-runtime-config.sh
 
 EXPOSE 8080
 
